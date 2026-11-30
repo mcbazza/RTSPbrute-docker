@@ -42,11 +42,17 @@ By doing a docker bind mount, when we run the image, we can make a local folder 
 Edit this `targets.txt` in your host O/S (using your favourite editor), before running the image. Or, copy your own file into this folder, and reference it in the arguments when you do your `docker run`.
 
 To run the docker image, utilising a docker bind to a local folder:
+
+Linux / macOS:
+```
+docker run -v "$PWD/Files:/RTSPbrute" -it rtspbrute -t targets.txt
+```
+Windows (PowerShell):
 ```
 docker run -v "${PWD}\Files:/RTSPbrute" -it rtspbrute -t targets.txt
 ```
 ## Viewing the results
-RTSPbrute will create a subfolder within `\Files` (where your `targets.txt` is stored) named `Reports`.
+RTSPbrute will create a subfolder within `Files/` (where your `targets.txt` is stored) named `reports`.
 
 In there you'll find a new folder for each time you run RTSPbrute.
 
