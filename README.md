@@ -45,8 +45,9 @@ To run the docker image, utilising a docker bind to a local folder:
 
 Linux / macOS:
 ```
-docker run -v "$PWD/Files:/RTSPbrute" -it rtspbrute -t targets.txt
+docker run -u "$(id -u):$(id -g)" -v "$PWD/Files:/RTSPbrute" -it rtspbrute -t targets.txt
 ```
+The `-u` option runs RTSPbrute as your own user, so the reports it writes are owned by you rather than by root.
 Windows (PowerShell):
 ```
 docker run -v "${PWD}\Files:/RTSPbrute" -it rtspbrute -t targets.txt

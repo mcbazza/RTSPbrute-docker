@@ -13,7 +13,7 @@ A Docker wrapper for Woolf's RTSPbrute (https://gitlab.com/woolf/RTSPbrute), a t
 docker build -f Dockerfile -t rtspbrute .
 
 # Run a scan with Files/ bind-mounted as the container's working dir (/RTSPbrute)
-docker run -v "$PWD/Files:/RTSPbrute" -it rtspbrute -t targets.txt
+docker run -u "$(id -u):$(id -g)" -v "$PWD/Files:/RTSPbrute" -it rtspbrute -t targets.txt
 ```
 
 On Windows/PowerShell the mount is `"${PWD}\Files:/RTSPbrute"` (the README shows both forms).
