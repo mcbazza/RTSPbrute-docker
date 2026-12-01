@@ -1,0 +1,19 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t rtspbrute .
+      - name: Smoke test
+        run: sh tests/smoke-test.sh rtspbrute
+      - name: Image size
+        run: docker image ls rtspbrute --format '{{.Size}}'

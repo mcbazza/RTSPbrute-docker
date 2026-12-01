@@ -1,0 +1,3 @@
+# The Dockerfile copies nothing from the repo; keep scan results and targets out of the build context.
+*
+!Dockerfile
